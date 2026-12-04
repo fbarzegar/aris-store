@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ActionHeader from "./actions";
-import { Hamburger, HamburgerIcon, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 
 export default function Header() {
   const navItems = [
