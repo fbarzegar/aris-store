@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+// import { NextIntlClientProvider } from "next-intl";
 import localFont from "next/font/local";
 import "./globals.css";
+import Header from "./layout/header/header";
 
 const vazirMatnFont = localFont({
   src: [
@@ -24,14 +26,17 @@ const vazirMatnFont = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "ARIS | خانه‌ای گرم‌تر",
-  description: "فروشگاه آنلاین مبلمان و اکسسوری منزل با طراحی مدرن و مینیمال",
+  title: "چوب شأن | فروشگاه آنلاین مبلمان",
+  description: "مبلمانی در شأن خانهی شما",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" dir="rtl" className={vazirMatnFont.className}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }
