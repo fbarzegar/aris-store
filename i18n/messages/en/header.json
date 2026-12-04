@@ -1,0 +1,11 @@
+{
+  "logo": "ARIS",
+  "search": "Search",
+  "account": "Account",
+  "cart": "Shopping Cart",
+  "navigation": {
+    "furniture": "Furniture",
+    "decor": "Home Decor",
+    "lighting": "Lighting"
+  }
+}
