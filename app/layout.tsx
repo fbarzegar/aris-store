@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 // import { NextIntlClientProvider } from "next-intl";
 import localFont from "next/font/local";
 import "./globals.css";
-import Header from "./layout/header/header";
+import Header from "./components/layout/header/header";
 
 const vazirMatnFont = localFont({
   src: [
