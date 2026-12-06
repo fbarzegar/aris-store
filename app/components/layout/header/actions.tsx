@@ -6,7 +6,8 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "../../components/ui/tooltip";
+} from "@/app/components/ui/tooltip";
+import { Button } from "../../ui/button";
 
 export default function ActionHeader() {
   const iconList = [
@@ -20,7 +21,7 @@ export default function ActionHeader() {
       id: 2,
       label: "سبد خرید",
       icon: (
-        <ShoppingBag className="mx-6 text-primary-foreground size-4 lg:size-5.5" />
+        <ShoppingBag className="mx-2 text-primary-foreground size-4 lg:size-5.5" />
       ),
       onClick: () => {},
     },
@@ -39,13 +40,9 @@ export default function ActionHeader() {
           <TooltipProvider key={icon.id}>
             <Tooltip>
               <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  className="cursor-pointer"
-                  onClick={icon.onClick}
-                >
+                <Button size="icon" onClick={icon.onClick}>
                   {icon?.icon}
-                </button>
+                </Button>
               </TooltipTrigger>
 
               <TooltipContent className="bg-white text-primary">
