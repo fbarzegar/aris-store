@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Menu } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Sheet,
   SheetContent,
@@ -11,6 +12,12 @@ import {
 
 export default function HeaderNavigation() {
   const [open, setOPen] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(href + "/");
+  };
 
   const navItems = [
     { title: "خانه", href: "/" },
@@ -57,11 +64,16 @@ export default function HeaderNavigation() {
 
       <div className="hidden lg:block header-nav">
         <nav>
-          <ul className="flex gap-5">
+          <ul className="flex gap-10">
             {navItems.map((item) => (
-              <li key={item.href}>
+              <li
+                key={item.href}
+                className={`${
+                  isActive(item.href) ? "border-b-2 border-primary" : ""
+                }`}
+              >
                 <Link href={item.href}>
-                  <p className="text-muted text-lg cursor-pointer">
+                  <p className="text-primary text-lg cursor-pointer text-bold">
                     {item.title}
                   </p>
                 </Link>
