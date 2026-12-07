@@ -14,21 +14,19 @@ export default function ActionHeader() {
     {
       id: 1,
       label: "جستجو",
-      icon: <Search className="text-primary-foreground size-4 lg:size-5.5" />,
+      icon: <Search className="text-primary size-4 lg:size-5.5" />,
       onClick: () => {},
     },
     {
       id: 2,
       label: "سبد خرید",
-      icon: (
-        <ShoppingBag className="mx-2 text-primary-foreground size-4 lg:size-5.5" />
-      ),
+      icon: <ShoppingBag className="text-primary size-4 lg:size-5.5" />,
       onClick: () => {},
     },
     {
       id: 3,
       label: "پروفایل",
-      icon: <User className="text-primary-foreground size-4 lg:size-5.5" />,
+      icon: <User className="text-primary size-4 lg:size-5.5" />,
       onClick: () => {},
     },
   ];
@@ -40,7 +38,11 @@ export default function ActionHeader() {
           <TooltipProvider key={icon.id}>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button size="icon" onClick={icon.onClick}>
+                <Button
+                  size="icon"
+                  className="bg-transparent hover:bg-muted mx-1"
+                  onClick={icon.onClick}
+                >
                   {icon?.icon}
                 </Button>
               </TooltipTrigger>
