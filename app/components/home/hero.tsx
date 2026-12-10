@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Button } from "../ui/button";
-import { MoveLeft } from "lucide-react";
+import { FiArrowLeft } from "react-icons/fi";
 
 export default function Hero() {
   return (
@@ -29,7 +29,7 @@ export default function Hero() {
             className="text-gray-800 text-lg lg:text-xl -mr-8.75"
           >
             مشاهده محصولات
-            <MoveLeft />
+            <FiArrowLeft />
           </Button>
         </div>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Menu } from "lucide-react";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -9,6 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/app/components/ui/sheet";
+import { BiMenuAltRight } from "react-icons/bi";
 
 export default function HeaderNavigation() {
   const [open, setOPen] = useState(false);
@@ -36,7 +37,7 @@ export default function HeaderNavigation() {
               onClick={() => setOPen(true)}
               aria-label="باز کردن منو"
             >
-              <Menu
+              <BiMenuAltRight
                 className="text-primary-foreground cursor-pointer"
                 size={24}
               />
@@ -73,7 +74,7 @@ export default function HeaderNavigation() {
                 }`}
               >
                 <Link href={item.href}>
-                  <p className="text-primary text-lg cursor-pointer text-bold">
+                  <p className="text-primary text-md cursor-pointer font-medium">
                     {item.title}
                   </p>
                 </Link>

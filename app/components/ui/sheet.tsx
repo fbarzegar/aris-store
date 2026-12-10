@@ -1,8 +1,9 @@
 "use client";
 
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+
 import { cn } from "@/app/lib/utils";
+import { IoClose } from "react-icons/io5";
 
 function Sheet(props: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="sheet" {...props} />;
@@ -48,7 +49,7 @@ function SheetContent({
           className="absolute left-4 top-4 rounded-sm p-1 opacity-70 transition-opacity hover:opacity-100"
           aria-label="بستن منو"
         >
-          <X className="size-5 cursor-pointer" />
+          <IoClose className="size-5 cursor-pointer" />
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>

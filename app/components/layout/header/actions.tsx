@@ -1,32 +1,34 @@
 "use client";
 
-import { Search, ShoppingBag, User } from "lucide-react";
+import { IoMdSearch } from "react-icons/io";
+import { FiShoppingBag } from "react-icons/fi";
+import { FaRegCircleUser } from "react-icons/fa6";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/app/components/ui/tooltip";
-import { Button } from "../../ui/button";
+import { Button } from "@/app/components/ui/button";
 
 export default function ActionHeader() {
   const iconList = [
     {
       id: 1,
       label: "جستجو",
-      icon: <Search className="text-primary size-4 lg:size-5.5" />,
+      icon: <IoMdSearch className="text-primary size-4 lg:size-5.5" />,
       onClick: () => {},
     },
     {
       id: 2,
       label: "سبد خرید",
-      icon: <ShoppingBag className="text-primary size-4 lg:size-5.5" />,
+      icon: <FiShoppingBag className="text-primary size-4 lg:size-5.5" />,
       onClick: () => {},
     },
     {
       id: 3,
       label: "پروفایل",
-      icon: <User className="text-primary size-4 lg:size-5.5" />,
+      icon: <FaRegCircleUser className="text-primary size-4 lg:size-5.5" />,
       onClick: () => {},
     },
   ];

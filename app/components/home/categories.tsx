@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { FiArrowLeft } from "react-icons/fi";
 
 export default function Categories() {
   const categories = [
@@ -19,13 +19,13 @@ export default function Categories() {
   ];
 
   return (
-    <section className="my-3 p-3 lg:p-10">
+    <section className="mt-3 p-3 lg:p-10">
       <div className="flex items-center gap-4">
-        <span className="h-px flex-2 bg-border" />
-        <span className="text-lg text-bold text-gray-800">
+        <span className="h-px flex-2 bg-primary" />
+        <span className="text-lg font-bold text-foreground">
           مجموعه‌های منتخب ما
         </span>
-        <span className="h-px flex-2 bg-border" />
+        <span className="h-px flex-2 bg-primary" />
       </div>
 
       <div className="flex flex-col lg:flex-row p-5 mt-5 justify-center items-center gap-10">
@@ -52,7 +52,7 @@ export default function Categories() {
                 className="flex items-center gap-2 py-2 text-sm transition-all duration-300 hover:bg-background hover:px-5 hover:rounded-2xl hover:text-foreground"
               >
                 مشاهده همه
-                <ArrowLeft size={16} />
+                <FiArrowLeft size={16} />
               </Link>
             </div>
           </div>
