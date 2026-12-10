@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FiArrowLeft } from "react-icons/fi";
-import { Button } from "../ui/button";
+import { Button } from "@/app/components/ui/button";
 
 export default function FeaturedProducts() {
   const products = [

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { articles } from "./data/articles";
 import { FiArrowLeft } from "react-icons/fi";
 import { FaRegClock } from "react-icons/fa";
+import { articles } from "../data/articles";
 
 export default function Journal() {
   const [featuredArticle, ...otherArticles] = articles;
