@@ -8,8 +8,8 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/app/components/ui/tooltip";
-import { Button } from "@/app/components/ui/button";
+} from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
 
 export default function ActionHeader() {
   const iconList = [
@@ -39,16 +39,18 @@ export default function ActionHeader() {
         return (
           <TooltipProvider key={icon.id}>
             <Tooltip>
-              <TooltipTrigger asChild>
+              <TooltipTrigger>
                 <Button
                   size="icon"
-                  className="bg-transparent hover:bg-muted mx-1"
+                  variant="ghost"
+                  className="mx-1"
+                  aria-label={icon.label}
                   onClick={icon.onClick}
                 >
-                  {icon?.icon}
+                  {icon.icon}
                 </Button>
               </TooltipTrigger>
-
+              
               <TooltipContent className="bg-white text-primary">
                 <p>{icon?.label || ""}</p>
               </TooltipContent>
