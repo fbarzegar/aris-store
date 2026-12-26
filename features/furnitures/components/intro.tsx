@@ -1,30 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
-import { FaHome } from "react-icons/fa";
-import { FaAngleLeft } from "react-icons/fa6";
+import Breadcrumb from "@/components/shared/breadcrumb";
 
 export default function FurnitureIntro() {
   return (
     <section className="w-full px-3 py-6 lg:px-15">
-      <nav className="mb-5 text-sm text-muted-foreground">
-        <ol className="flex items-center gap-2">
-          <li className="flex items-center">
-            <FaHome />
-            <Link
-              href="/"
-              className="mr-2 transition-colors hover:text-primary"
-            >
-              خانه
-            </Link>
-          </li>
-
-          <li>
-            <FaAngleLeft />
-          </li>
-
-          <li className="font-medium text-foreground">مبلمان</li>
-        </ol>
-      </nav>
+      <Breadcrumb items={[{ label: "مبلمان" }]} />
 
       <div className="relative min-h-70 overflow-hidden rounded-2xl md:min-h-80 lg:min-h-87.5">
         <Image

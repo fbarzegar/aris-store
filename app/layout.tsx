@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 // import { NextIntlClientProvider } from "next-intl";
 import localFont from "next/font/local";
 import "./globals.css";
-import Header from "./components/layout/header/header";
-import Footer from "./components/layout/footer";
+import Header from "../components/layout/header/header";
+import Footer from "../components/layout/footer";
+import { Geist } from "next/font/google";
+import { cn } from "@/lib/utils";
+import { TooltipProvider } from "@/components/ui/tooltip";
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const vazirMatnFont = localFont({
   src: [
@@ -33,10 +38,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fa" dir="rtl" className={vazirMatnFont.className}>
+    <html
+      lang="fa"
+      dir="rtl"
+      className={cn(vazirMatnFont.className, "font-sans", geist.variable)}
+    >
       <body className="min-h-full flex flex-col">
         <Header />
-        {children}
+        <TooltipProvider> {children} </TooltipProvider>
         <Footer />
       </body>
     </html>

@@ -1,6 +1,15 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ========================================
+   ARIS Theme - Light Mode
+======================================== */
 
 :root {
+  /* Brand Colors */
   --ivory: #f4efe7;
   --sand: #d8c8b5;
   --taupe: #8b735e;
@@ -9,21 +18,111 @@
   --olive: #777b50;
   --white: #ffffff;
 
+  /* Semantic Colors */
   --background: var(--ivory);
   --foreground: var(--brown);
 
   --primary: var(--olive);
   --primary-foreground: var(--white);
-  --secondary: var(--sage);
 
-  --muted: var(--sand);
+  --secondary: var(--sand);
+  --secondary-foreground: var(--brown);
+
+  --muted: #eee7dc;
   --muted-foreground: var(--taupe);
 
+  --accent: var(--sage);
+  --accent-foreground: var(--brown);
+
   --card: var(--white);
+  --card-foreground: var(--brown);
+
+  --popover: var(--white);
+  --popover-foreground: var(--brown);
+
   --border: var(--sand);
+  --input: var(--sand);
+  --ring: var(--olive);
+
+  --destructive: #b4534b;
+  --destructive-foreground: var(--white);
+
+  /* Charts */
+  --chart-1: var(--olive);
+  --chart-2: var(--sage);
+  --chart-3: var(--taupe);
+  --chart-4: #c4a982;
+  --chart-5: var(--brown);
+
+  /* Sidebar */
+  --sidebar: var(--ivory);
+  --sidebar-foreground: var(--brown);
+  --sidebar-primary: var(--olive);
+  --sidebar-primary-foreground: var(--white);
+  --sidebar-accent: var(--sand);
+  --sidebar-accent-foreground: var(--brown);
+  --sidebar-border: var(--sand);
+  --sidebar-ring: var(--olive);
+
+  /* Radius */
+  --radius: 0.625rem;
 }
 
+/* ========================================
+   ARIS Theme - Dark Mode
+======================================== */
+
+.dark {
+  --background: #26251f;
+  --foreground: var(--ivory);
+
+  --card: #302e27;
+  --card-foreground: var(--ivory);
+
+  --popover: #302e27;
+  --popover-foreground: var(--ivory);
+
+  --primary: var(--sage);
+  --primary-foreground: var(--brown);
+
+  --secondary: #51483d;
+  --secondary-foreground: var(--ivory);
+
+  --muted: #39372f;
+  --muted-foreground: #c3b5a4;
+
+  --accent: #51483d;
+  --accent-foreground: var(--ivory);
+
+  --border: #51483d;
+  --input: #51483d;
+  --ring: var(--sage);
+
+  --destructive: #e0786f;
+  --destructive-foreground: #26251f;
+
+  --chart-1: var(--sage);
+  --chart-2: var(--olive);
+  --chart-3: #c4a982;
+  --chart-4: var(--taupe);
+  --chart-5: var(--ivory);
+
+  --sidebar: #302e27;
+  --sidebar-foreground: var(--ivory);
+  --sidebar-primary: var(--sage);
+  --sidebar-primary-foreground: var(--brown);
+  --sidebar-accent: #51483d;
+  --sidebar-accent-foreground: var(--ivory);
+  --sidebar-border: #51483d;
+  --sidebar-ring: var(--sage);
+}
+
+/* ========================================
+   Tailwind Theme Mapping
+======================================== */
+
 @theme inline {
+  /* Brand */
   --color-ivory: var(--ivory);
   --color-sand: var(--sand);
   --color-taupe: var(--taupe);
@@ -32,31 +131,91 @@
   --color-olive: var(--olive);
   --color-white: var(--white);
 
+  /* Semantic */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+
   --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
 
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
 
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
   --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
   --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-heading: var(--font-vazirmatn);
+  --font-sans: var(--font-vazirmatn);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 /* ========================================
    Global Styles
 ======================================== */
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
 }
+
+/* ========================================
+   Layout
+======================================== */
 
 .container {
   width: 100%;
   max-width: 1280px;
   margin-inline: auto;
+  padding-inline: 1rem;
 }
