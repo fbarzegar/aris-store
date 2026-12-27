@@ -49,7 +49,7 @@ export default function FeaturedProducts() {
             href={`/products/${product.id}`}
             className="group block min-w-0"
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl md:rounded-2xl">
+            <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl md:rounded-2xl">
               <Image
                 src={product.images[0]}
                 alt={product.title}
