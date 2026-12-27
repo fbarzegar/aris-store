@@ -10,8 +10,8 @@ import {
 type ProductCardProps = {
   title: string;
   image: string;
-  price: number;
-  oldPrice?: number;
+  price: number | string;
+  oldPrice?: number | string;
 };
 
 export default function ProductCard({

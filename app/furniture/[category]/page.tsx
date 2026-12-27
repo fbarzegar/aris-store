@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { furnitureCategories } from "@/features/furnitures/data/categries";
 import Breadcrumb from "@/components/shared/breadcrumb";
+import FurnitureCategoryList from "@/features/furnitures/components/furnitureCategoryList";
 
 type Props = {
   params: Promise<{
@@ -20,7 +21,7 @@ export default async function FurnitureCategoryPage({ params }: Props) {
   }
 
   return (
-    <main className="container mx-auto px-4 py-8">
+    <main className="min-h-screen mx-15 py-8">
       <Breadcrumb
         items={[
           { label: "مبلمان", href: "/furniture" },
@@ -28,27 +29,31 @@ export default async function FurnitureCategoryPage({ params }: Props) {
         ]}
       />
 
-      <section className="grid items-center gap-8 md:grid-cols-2">
-        <div>
-          <h1 className="text-3xl font-semibold text-foreground">
-            {categoryData.title}
-          </h1>
+      <section className="relative my-15 min-h-87.5 overflow-hidden rounded-3xl bg-gray-100">
+        <div className="relative z-10 flex min-h-87.5 items-center px-10 py-12 md:w-1/2">
+          <div>
+            <h1 className="text-3xl font-semibold text-[#493c31]">
+              {categoryData.title}
+            </h1>
 
-          <p className="mt-4 leading-8 text-muted-foreground">
-            {categoryData.description}
-          </p>
+            <p className="mt-4 max-w-md leading-8 text-[#8b735e]">
+              {categoryData.description}
+            </p>
+          </div>
         </div>
 
-        <div className="relative aspect-video overflow-hidden rounded-2xl">
+        <div className="absolute inset-y-0 left-0 w-1/2">
           <Image
             src={categoryData.image}
             alt={categoryData.title}
             fill
-            className="object-cover"
             priority
+            className="object-cover"
           />
         </div>
       </section>
+
+      <FurnitureCategoryList category={categoryData} />
     </main>
   );
 }
