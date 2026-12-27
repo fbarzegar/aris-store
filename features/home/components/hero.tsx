@@ -26,7 +26,7 @@ export default function Hero() {
           <Button
             size="lg"
             variant="link"
-            className="text-gray-800 text-lg lg:text-xl -mr-8.75"
+            className="text-gray-800 text-lg lg:text-xl -mr-3"
           >
             مشاهده محصولات
             <FiArrowLeft />

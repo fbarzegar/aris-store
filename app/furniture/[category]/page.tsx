@@ -21,7 +21,7 @@ export default async function FurnitureCategoryPage({ params }: Props) {
   }
 
   return (
-    <main className="min-h-screen mx-15 py-8">
+    <main className="min-h-screen px-3 lg:mx-15 py-6">
       <Breadcrumb
         items={[
           { label: "مبلمان", href: "/furniture" },
@@ -29,20 +29,20 @@ export default async function FurnitureCategoryPage({ params }: Props) {
         ]}
       />
 
-      <section className="relative my-15 min-h-87.5 overflow-hidden rounded-3xl bg-gray-100">
+      <section className="relative flex flex-col my-10 min-h-87.5 overflow-hidden rounded-3xl bg-gray-100">
         <div className="relative z-10 flex min-h-87.5 items-center px-10 py-12 md:w-1/2">
           <div>
             <h1 className="text-3xl font-semibold text-[#493c31]">
               {categoryData.title}
             </h1>
 
-            <p className="mt-4 max-w-md leading-8 text-[#8b735e]">
+            <p className="hidden md:block mt-4 max-w-md leading-8 text-[#8b735e]">
               {categoryData.description}
             </p>
           </div>
         </div>
 
-        <div className="absolute inset-y-0 left-0 w-1/2">
+        <div className="absolute inset-y-0 left-0 w-1/2 ">
           <Image
             src={categoryData.image}
             alt={categoryData.title}
